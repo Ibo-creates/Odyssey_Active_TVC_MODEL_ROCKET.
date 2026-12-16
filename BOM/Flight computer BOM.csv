@@ -1,5 +1,5 @@
 #,Component,Specification,Qty,Cost,Supplier,Link
-1,Arduino Uno,ATmega328P,1,$ 27.6,Amazon,https://www.amazon.com/Arduino-A000066-ARDUINO-UNO-R3/dp/B008GRTSV6?utm_source=chatgpt.com
+1,Esp32c3 Supermini,ATmega328P,1,$ 2.82,https://www.aliexpress.com/item/1005007969907916.html
 2,MPU6050,6-Axis IMU,1,$ 8.99,Amazon,https://www.amazon.com/dp/B09TVYVC6X
 3,BMP280,Barometric Sensor,1,$5.49 ,Amazon,https://www.amazon.com/dp/B01ICN5QPU
 4,MicroSD Module,SPI,1,$6.99,Amazon,https://www.amazon.com/dp/B07BJ2P6X6
@@ -13,4 +13,4 @@
 13,18650 Cell,Li-ion,2,$5.38,Aliexpress,https://www.aliexpress.com/item/1005007910903881.html?utm_source=chatgpt.com
 14,Perfboard,5 x 7 cm,1,$6.99,Amazon,https://www.amazon.com/dp/B012YZ2Q4G?ref=clp_cat_p_2
 15,M4 pan head screws,6mm,14,$6.99,Amazon,https://www.amazon.com/dp/B07YS7RXN9
-Total Cost ,-,-,-,$143.26,-,-
+Total Cost ,-,-,-,$118.48,-,-
