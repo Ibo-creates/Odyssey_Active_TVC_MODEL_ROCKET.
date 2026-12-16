@@ -1,20 +1,27 @@
 #include <Wire.h>
 #include <SPI.h>
 #include <SD.h>
-#include <Servo.h>
+#include <ESP32Servo.h>
 #include <math.h>
 #include <Adafruit_BMP280.h>
 
-const int SD_CS       = 10;
-const int Servo_X     = 5;
-const int Servo_Y     = 6;
-const int Servo_CHUTE = 9;
+const int I2C_SDA     = 8;   
+const int I2C_SCL     = 9;   
 
-const int BUZZER_PIN  = 3;
-const int LED_PIN     = 2;
+const int SD_CS       = 7;
+const int SD_MOSI     = 6;
+const int SD_SCK      = 4;
+const int SD_MISO     = 5; 
+
+const int Servo_X     = 1;
+const int Servo_Y     = 21;
+const int Servo_CHUTE = 2;
+
+const int BUZZER_PIN  = 3; 
+const int LED_PIN     = 0;  
 
 const int PARACHUTE_LOCKED   = 0;    
-const int PARACHUTE_UNLOCKED = 180;  
+const int PARACHUTE_UNLOCKED = 85;  
 
 Servo servoX;
 Servo servoY;
@@ -72,7 +79,7 @@ Flightstate currentstate = PAD;
 uint32_t launchTime      = 0;
 uint32_t burnoutTime     = 0;
 uint32_t lastLoopTime    = 0;
-const uint32_t LOOP_INTERVAL_US = 10000;
+const uint32_t LOOP_INTERVAL_US = 10000; 
 
 const uint32_t MIN_IGNITION_TIME_MS = 1500; 
 
@@ -130,7 +137,7 @@ bool readMPU6050() {
 }
 
 void calibrateGyro() {
-  Serial.println(F("CALIBRATING GYRO... KEEP STILL"));
+  Serial.println("CALIBRATING GYRO... KEEP STILL");
   delay(1000);
   float sumX = 0, sumY = 0, sumZ = 0;
   int valid = 0;
@@ -185,20 +192,21 @@ void updateGimbal(float dt) {
 }
 
 void initSDCard() {
-  Serial.print(F("Initializing SD card..."));
+  SPI.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
+  Serial.print("Initializing SD card...");
   
-  if (!SD.begin(SD_CS)) {
-    Serial.println(F("SD Initialization Failed!"));
+  if (!SD.begin(SD_CS, SPI, 1000000)) {
+    Serial.println("SD Initialization Failed!");
     sdInitialized = false;
     return;
   }
 
   sdInitialized = true;
-  Serial.println(F("SD Card Ready."));
+  Serial.println("SD Card Ready.");
 
-  logFile = SD.open("log.csv", FILE_WRITE);
+  logFile = SD.open("/flight_log.csv", FILE_WRITE);
   if (logFile) {
-    logFile.println(F("Time_ms,State,Pitch,Yaw,Altitude,GForce,OutputPitch,OutputYaw"));
+    logFile.println("Time_ms,State,Pitch,Yaw,Altitude,GForce,OutputPitch,OutputYaw");
     logFile.flush();
   }
 }
@@ -207,19 +215,19 @@ void logTelemetry() {
   if (!sdInitialized || !logFile) return;
 
   logFile.print(millis());
-  logFile.print(F(","));
+  logFile.print(",");
   logFile.print(currentstate);
-  logFile.print(F(","));
+  logFile.print(",");
   logFile.print(pitch);
-  logFile.print(F(","));
+  logFile.print(",");
   logFile.print(yaw);
-  logFile.print(F(","));
-  logFile.print(currentAltitude);
-  logFile.print(F(","));
+  logFile.print(",");
+  logFile.print(isnan(currentAltitude) ? 0.0f : currentAltitude);
+  logFile.print(",");
   logFile.print(totalGForce);
-  logFile.print(F(","));
+  logFile.print(",");
   logFile.print(pitchOutput);
-  logFile.print(F(","));
+  logFile.print(",");
   logFile.println(yawOutput);
 
   static uint32_t lastFlush = 0;
@@ -269,6 +277,10 @@ void updateIndicators() {
 void updateStateMachine() {
   float rawAlt = bmp.readAltitude(1013.25) - groundAltitude;
   
+  if (isnan(rawAlt)) {
+    rawAlt = currentAltitude;
+  }
+
   if (currentstate == PAD && rawAlt < 0.10f) {
     currentAltitude = 0.0f;
   } else {
@@ -285,7 +297,7 @@ void updateStateMachine() {
       if (totalGForce > 2.0f) {
         currentstate = IGNITION;
         launchTime = millis();
-        Serial.println(F("IGNITION DETECTED, LIFTOFF!"));
+        Serial.println("IGNITION DETECTED, LIFTOFF!");
       }
       break;
 
@@ -294,7 +306,7 @@ void updateStateMachine() {
       if (totalGForce < 0.8f && (millis() - launchTime > MIN_IGNITION_TIME_MS)) {
         currentstate = COAST;
         burnoutTime = millis();
-        Serial.println(F("BURNOUT DETECTED, COASTING..."));
+        Serial.println("BURNOUT DETECTED, COASTING...");
       }
       break;
 
@@ -306,8 +318,8 @@ void updateStateMachine() {
 
         if (altitudeApogee || timerApogee) {
           currentstate = APOGEE;
-          Serial.println(F("SINGLE APOGEE DETECTED -> DEPLOYING PARACHUTE IMMEDIATELY!"));
-          Serial.print(F("MAX ALTITUDE: "));
+          Serial.println("SINGLE APOGEE DETECTED -> DEPLOYING PARACHUTE IMMEDIATELY!");
+          Serial.print("MAX ALTITUDE: ");
           Serial.println(maxAltitude);
         }
       }
@@ -321,7 +333,7 @@ void updateStateMachine() {
 
       if (millis() - chuteDeployTime > 2000) {
         currentstate = LANDED;
-        Serial.println(F("ROCKET LANDED"));
+        Serial.println("ROCKET LANDED");
       }
       break;
 
@@ -342,25 +354,48 @@ void processParachuteOutput() {
 void setup() {
   Serial.begin(115200);
 
-  Wire.begin();
+  pinMode(I2C_SDA, INPUT_PULLUP);
+  pinMode(I2C_SCL, OUTPUT);
+  for (int i = 0; i < 9; i++) {
+    digitalWrite(I2C_SCL, HIGH);
+    delayMicroseconds(5);
+    digitalWrite(I2C_SCL, LOW);
+    delayMicroseconds(5);
+  }
+  pinMode(I2C_SCL, INPUT_PULLUP);
+  delay(10);
+
+  Wire.begin(I2C_SDA, I2C_SCL);
+  Wire.setClock(400000);
 
   pinMode(LED_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
 
   if (bmp.begin(0x76) || bmp.begin(0x77)) {
-    Serial.println(F("BMP280 Initialized."));
+    Serial.println("BMP280 Initialized.");
   } else {
-    Serial.println(F("BMP280 Init Failed!"));
+    Serial.println("BMP280 Init Failed!");
   }
 
   delay(200);
   float altSum = 0;
+  int validReadings = 0;
   for (int i = 0; i < 50; i++) {
-    altSum += bmp.readAltitude(1013.25);
+    float reading = bmp.readAltitude(1013.25);
+    if (!isnan(reading)) {
+      altSum += reading;
+      validReadings++;
+    }
     delay(20);
   }
-  groundAltitude = altSum / 50.0f;
+  
+  if (validReadings > 0) {
+    groundAltitude = altSum / validReadings;
+  } else {
+    groundAltitude = 0.0f;
+  }
+
   currentAltitude = 0.0f;
   maxAltitude = 0.0f;
 
@@ -368,9 +403,14 @@ void setup() {
   calibrateGyro();
   initSDCard();
 
-  servoX.attach(Servo_X);
-  servoY.attach(Servo_Y);
-  servochute.attach(Servo_CHUTE);
+  ESP32PWM::allocateTimer(0);
+  ESP32PWM::allocateTimer(1);
+  ESP32PWM::allocateTimer(2);
+  ESP32PWM::allocateTimer(3);
+
+  servoX.attach(Servo_X, 500, 2400);
+  servoY.attach(Servo_Y, 500, 2400);
+  servochute.attach(Servo_CHUTE, 500, 2500);
 
   servoX.write((int)SERVO_X_CENTER);
   servoY.write((int)SERVO_Y_CENTER);
@@ -408,11 +448,11 @@ void loop() {
     static uint32_t lastPrint = 0;
     if (millis() - lastPrint > 1000) {
       lastPrint = millis();
-      Serial.print(F("State: ")); Serial.print(currentstate);
-      Serial.print(F(" | Pitch: ")); Serial.print(pitch);
-      Serial.print(F(" | Yaw: ")); Serial.print(yaw);
-      Serial.print(F(" | G-Force: ")); Serial.print(totalGForce);
-      Serial.print(F(" | Alt: ")); Serial.println(currentAltitude);
+      Serial.print("State: "); Serial.print(currentstate);
+      Serial.print(" | Pitch: "); Serial.print(pitch);
+      Serial.print(" | Yaw: "); Serial.print(yaw);
+      Serial.print(" | G-Force: "); Serial.print(totalGForce);
+      Serial.print(" | Alt: "); Serial.println(currentAltitude);
     }
   }
 }
