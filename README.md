@@ -111,7 +111,7 @@ Odyssey uses a PD controller to convert attitude error into TVC servo correction
 
 |  # | Component                   | Quantity |
 | -: | :-------------------------- | -------: |
-|  1 | Arduino Uno                 |        1 |
+|  1 | ESP32-C3 SuperMini          |        1 |
 |  2 | MPU6050 IMU                 |        1 |
 |  3 | BMP280 Barometric Sensor    |        1 |
 |  4 | MicroSD Card Module         |        1 |
@@ -129,7 +129,7 @@ Odyssey uses a PD controller to convert attitude error into TVC servo correction
 ### LaunchPad igniton
 |  # | Component                                                | Quantity |
 | -: | -------------------------------------------------------- | -------: |
-|  1 | Arduino MKR WiFi 1000                                    |        1 |
+|  1 | ESP32-C3 SuperMini                                       |        1 |
 |  2 | 4-Channel NIC2262/2272 Wireless Remote + Receiver Module |        1 |
 |  3 | 5V Relay                                                 |        1 |
 |  4 | LM7805 5V Voltage Regulator                              |        1 |
@@ -145,32 +145,32 @@ Odyssey uses a PD controller to convert attitude error into TVC servo correction
 
 ### Flight computer
 
-| Arduino Uno Pin | Component   | Function             |
-| --------------- | ----------- | -------------------- |
-| **A4 / SDA**    | MPU6050     | I²C Data             |
-| **A5 / SCL**    | MPU6050     | I²C Clock            |
-| **A4 / SDA**    | BMP280      | I²C Data             |
-| **A5 / SCL**    | BMP280      | I²C Clock            |
-| **D10**         | SD Card     | Chip Select          |
-| **D11**         | SD Card     | MOSI                 |
-| **D12**         | SD Card     | MISO                 |
-| **D13**         | SD Card     | SCK                  |
-| **D5**          | TVC Servo X | Pitch control        |
-| **D6**          | TVC Servo Y | Yaw control          |
-| **D9**          | Chute Servo | Parachute deployment |
-| **D3**          | Buzzer      | Audio status         |
-| **D2**          | Green LED   | Status indicator     |
+| ESP32-C3 SuperMini Pin | Component   | Function             |
+| ---------------------- | ----------- | -------------------- |
+| **GPIO8 / SDA**        | MPU6050     | I²C Data |
+| **GPIO9 / SCL**        | MPU6050     | I²C Clock |
+| **GPIO8 / SDA**        | BMP280      | I²C Data |
+| **GPIO9 / SCL**        | BMP280      | I²C Clock |
+| **GPIO7 / SS**         | SD Card     | Chip Select |
+| **GPIO6 / MOSI**       | SD Card     | MOSI |
+| **GPIO5 / MISO**       | SD Card     | MISO |
+| **GPIO4 / SCK**        | SD Card     | SCK |
+| **GPIO3**              | TVC Servo X | Pitch control        |
+| **GPIO2**              | TVC Servo Y | Yaw control          |
+| **GPIO1**              | Chute Servo | Parachute deployment |
+| **GPIO0**              | Buzzer      | Audio status         |
+| **GPIO10**             | Green LED   | Status indicator     |
 
 ### Ignition launch pad
 
-| Arduino Pin | Connected To       | Function         |
-| ----------- | ------------------ | ---------------- |
-| **D3**      | Radio Receiver CH1 | Sequence input 1 |
-| **D4**      | Radio Receiver CH2 | Sequence input 2 |
-| **D5**      | Radio Receiver CH3 | Sequence input 3 |
-| **D6**      | Relay control      | Launch output    |
-| **D7**      | Green LED          | Status           |
-| **D1**      | Buzzer             | Audio feedback   |
+| ESP32-C3 SuperMini Pin | Connected To       | Function         |
+| ---------------------- | ------------------ | ---------------- |
+| **GPIO3**              | Radio Receiver CH1 | Sequence input 1 |
+| **GPIO4**              | Radio Receiver CH2 | Sequence input 2 |
+| **GPIO5**              | Radio Receiver CH3 | Sequence input 3 |
+| **GPIO6**              | Relay control      | Launch output    |
+| **GPIO7**              | Green LED          | Status           |
+| **GPIO10**             | Buzzer             | Audio feedback   |
 
 ## Onshape Public link: 
 
@@ -179,17 +179,17 @@ https://cad.onshape.com/documents/43eb36db9af5306ca3d18e96/w/deaf376eb42987b9b34
 ## Software Setup
 
 Required Arduino Libraries
-Install the following libraries using the Arduino Library Manager:
+Install the following libraries using the Arduino Library Manager (with ESP32 board support installed, up to 160 MHz CPU clock / up to 80 MHz SPI clock):
 
 1.Adafruit BMP280 Library
-2.Servo library 
+2.Servo library (or `ESP32Servo` for ESP32-C3)
 3.Wire & SPI (Built-in)
 
 ### How to upload the code
 
 1. Copy the code from firware repositry
-2. select your com port where the arduino is attached
-3. Select the right board e.g " Arduino uno"
+2. select your com port where the ESP32-C3 SuperMini is attached
+3. Select the right board e.g "ESP32C3 Dev Module" (with USB CDC On Boot enabled if using Serial)
 4. Click upload
 
 ## Sd card data logging
