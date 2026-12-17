@@ -1,0 +1,16 @@
+﻿#,Component,Specification,Qty,Cost,Supplier,Link
+1,ESP32-C3 SuperMini,ESP32-C3 RISC-V,1,$2.82,AliExpress,https://www.aliexpress.com/item/1005007969907916.html
+2,MPU6050,6-Axis IMU,1,$8.99,Amazon,https://www.amazon.com/dp/B09TVYVC6X
+3,BMP280,Barometric Sensor,1,$5.49,Amazon,https://www.amazon.com/dp/B01ICN5QPU
+4,MicroSD Module,SPI,1,$6.99,Amazon,https://www.amazon.com/dp/B07BJ2P6X6
+5,MicroSD Card,8 GB,1,$11.84,Amazon,https://www.amazon.com/dp/9983039281
+6,MG90S Servo Motor,Parachute / Gimbal,3,$26.04,Amazon,https://www.amazon.com/dp/B0BHYHKF2P
+7,Active Buzzer,5V,1,$7.99,Amazon,https://www.amazon.com/dp/B07VRK7ZPF
+8,NPN Transistor,2N3904 Switching / Driver,1,$8.99,Amazon,https://www.amazon.ca/dp/B0DMVQSLWF
+9,Green LED,5 mm,1,$7.99,Amazon,https://www.amazon.com/dp/B01AUI4VVA
+10,Toggle Switch,Power,1,$6.99,Amazon,https://www.amazon.com/dp/B0FH26ZN3N
+11,LM7805,5V Regulator,2,$4.99,Amazon,https://www.amazon.com/dp/B0BRV3YRK3
+12,18650 Cell,Li-ion,2,$5.38,AliExpress,https://www.aliexpress.com/item/1005007910903881.html
+13,Perfboard,5 x 7 cm,1,$6.99,Amazon,https://www.amazon.com/dp/B012YZ2Q4G
+14,M4 Pan Head Screws,6 mm,14,$6.99,Amazon,https://www.amazon.com/dp/B07YS7RXN9
+Total,—,—,—,$118.48,—,—
