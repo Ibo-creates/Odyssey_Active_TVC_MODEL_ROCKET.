@@ -1,4 +1,3 @@
-<img width="960" height="1280" alt="Full length" src="https://github.com/user-attachments/assets/f8663755-71d6-4c7c-83ba-7593c37ac767" />
 
 
 
@@ -34,6 +33,7 @@ At apogee the rocket's mechnical nose opens with the help of a servo, revealing 
 The flight log data is then recorded into a 8 gb SD card, which can be later read and visualised using excel 2d graphs feature. 
 
 
+<img width="960" height="1280" alt="Full length" src="https://github.com/user-attachments/assets/f8663755-71d6-4c7c-83ba-7593c37ac767" />
 
 
 
