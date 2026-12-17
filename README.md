@@ -129,7 +129,7 @@ Odyssey uses a PD controller to convert attitude error into TVC servo correction
 ### LaunchPad igniton
 |  # | Component                                                | Quantity |
 | -: | -------------------------------------------------------- | -------: |
-|  1 | ESP32-C3 SuperMini                                       |        1 |
+|  1 |Mk arduino                                                |        1 |
 |  2 | 4-Channel NIC2262/2272 Wireless Remote + Receiver Module |        1 |
 |  3 | 5V Relay                                                 |        1 |
 |  4 | LM7805 5V Voltage Regulator                              |        1 |
@@ -163,7 +163,7 @@ Odyssey uses a PD controller to convert attitude error into TVC servo correction
 
 ### Ignition launch pad
 
-| ESP32-C3 SuperMini Pin | Connected To       | Function         |
+| Mk arduino              | Connected To       | Function         |
 | ---------------------- | ------------------ | ---------------- |
 | **GPIO3**              | Radio Receiver CH1 | Sequence input 1 |
 | **GPIO4**              | Radio Receiver CH2 | Sequence input 2 |
@@ -174,7 +174,7 @@ Odyssey uses a PD controller to convert attitude error into TVC servo correction
 
 ## Onshape Public link: 
 
-https://cad.onshape.com/documents/43eb36db9af5306ca3d18e96/w/deaf376eb42987b9b3412347/e/4c195a71d6f593436827596b?renderMode=0&uiState=6a961fe34aa540bc692539bf
+https://cad.onshape.com/documents/0aab6595bb7d3e0206840133/w/a20423be1413796347d1c3d7/e/c2ca8afd7697ce20901799c5?renderMode=0&uiState=6b24108bffe9cc8ee2f4fb5e
 
 ## Software Setup
 
