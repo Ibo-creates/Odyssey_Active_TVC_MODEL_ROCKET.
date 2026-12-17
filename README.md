@@ -12,6 +12,17 @@
 
 ### Demo: https://youtube.com/shorts/ixf_WoA4taA?si=kmYzy9-NjBv1ve3l
 
+
+
+
+
+https://github.com/user-attachments/assets/557586c8-49ce-429f-84c4-f7e7ecf1e26d
+
+
+
+https://github.com/user-attachments/assets/d079a587-bafa-4de0-aac4-ac2f01990a63
+
+
 (A flight hasnt be logged yet due to restrictions of commerically available rocket motors in my country)
 
 It has been a dream of mine to build a guided rocket, for which I explored an alternative method to conventional fins rocket stablization, and Thrust vector control instead. This works by moving the rocket's motor using a custom 2 axis servo gimble, yaw and pitch, relying on correction angles received from the flight computer running a custom PID algrothim. 
@@ -92,6 +103,11 @@ APOGEE
 LANDED
 ## Control and Mathematics Overview
 
+
+https://github.com/user-attachments/assets/82c73338-d6ac-4dc3-8839-90f52bc73de2
+
+
+<img width="960" height="1280" alt="Flight computer" src="https://github.com/user-attachments/assets/6bfca158-8e1a-45a5-815c-15b6101b42ad" />
 
 ### PID Control math 
 
@@ -217,5 +233,4 @@ Built for **Hack Club Macondo 2026**.
 Software in this repository is released under the **MIT License**.
 
 
-https://github.com/user-attachments/assets/d079a587-bafa-4de0-aac4-ac2f01990a63
 
