@@ -155,11 +155,11 @@ Odyssey uses a PD controller to convert attitude error into TVC servo correction
 | **GPIO6 / MOSI**       | SD Card     | MOSI |
 | **GPIO5 / MISO**       | SD Card     | MISO |
 | **GPIO4 / SCK**        | SD Card     | SCK |
-| **GPIO3**              | TVC Servo X | Pitch control        |
-| **GPIO2**              | TVC Servo Y | Yaw control          |
-| **GPIO1**              | Chute Servo | Parachute deployment |
-| **GPIO0**              | Buzzer      | Audio status         |
-| **GPIO10**             | Green LED   | Status indicator     |
+| **GPIO1**              | TVC Servo X | Pitch control        |
+| **GPIO21**             | TVC Servo Y | Yaw control          |
+| **GPIO2**              | Chute Servo | Parachute deployment |
+| **GPIO3**              | Buzzer      | Audio status         |
+| **GPIO0**              | Green LED   | Status indicator     |
 
 ### Ignition launch pad
 
@@ -215,3 +215,7 @@ Built for **Hack Club Macondo 2026**.
 ## License
 
 Software in this repository is released under the **MIT License**.
+
+
+https://github.com/user-attachments/assets/d079a587-bafa-4de0-aac4-ac2f01990a63
+
