@@ -1,6 +1,5 @@
 
 
-https://github.com/user-attachments/assets/335518fb-de0b-46cd-8c97-40c4c8ba4256
 
 # 🚀 Odyssey
 
@@ -17,11 +16,7 @@ https://github.com/user-attachments/assets/335518fb-de0b-46cd-8c97-40c4c8ba4256
 ### Demo: https://youtube.com/shorts/ixf_WoA4taA?si=kmYzy9-NjBv1ve3l
 
 
-
-
-
 https://github.com/user-attachments/assets/557586c8-49ce-429f-84c4-f7e7ecf1e26d
-
 
 
 https://github.com/user-attachments/assets/d079a587-bafa-4de0-aac4-ac2f01990a63
@@ -67,6 +62,8 @@ The flight log data is then recorded into a 8 gb SD card, which can be later rea
 * 3 step launch verfication.
 * Remote ignition control
 * Launch system status indicator
+
+https://github.com/user-attachments/assets/335518fb-de0b-46cd-8c97-40c4c8ba4256
 
 ### Parameters logged
 
